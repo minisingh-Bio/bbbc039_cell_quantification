@@ -41,11 +41,3 @@ The notebook (`bbbc039_cell_quantification.ipynb`) is structured in two parts:
 
 * **Ground-Truth Mask Decoding (`label()` fix):** BBBC039 PNG masks use a small set of RGB colors to represent categories rather than a unique color per nucleus. Initial RGB color-packing merged ~100 nuclei into just 3 blobs (`GT=3`), crashing instance-level F1 to `0.00`. Switching to binary conversion (`np.any(m[:, :, :3] > 0, axis=2)`) followed by connected-component labeling (`skimage.measure.label`) assigns each separate nucleus its own unique ID. *(Note: touching nuclei with no background gap in the mask remain merged as a single component.)*
 * **Why IoU / F1 over Dice:** Pixel-level Dice only evaluates foreground vs. background overlap and can stay artificially high even when touching nuclei are merged or split. One-to-one instance matching at IoU ≥ 0.5 explicitly penalizes merging, splitting, false positives, and missed dim nuclei.
-
-## Repository Structure
-
-```text
-├── bbbc039_cell_quantification.ipynb   # Full Colab notebook with outputs & plots
-├── all_cell_measurements.csv           # Per-cell measurements (single-image prototype)
-├── bbbc039_200_results.csv             # Per-image metrics across all 200 BBBC039 images
-└── README.md
