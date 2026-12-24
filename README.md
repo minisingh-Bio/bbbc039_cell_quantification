@@ -2,7 +2,7 @@
 
 An automated bioimage analysis pipeline comparing a classical segmentation baseline (**Otsu + Watershed**) against a pretrained deep-learning model (**Cellpose**) on the **BBBC039** Hoechst-stained nuclei dataset (200 fields of view).
 
-Built in Google Colab (T4 GPU) to replicate the weekly nuclei quantification workflows used in microscopy and cell biology labs.
+Built in Google Colab to replicate the weekly nuclei quantification workflows used in microscopy and cell biology labs.
 
 ## Overview
 
